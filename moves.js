@@ -34,6 +34,7 @@ sidep:{n:'Side plank',s:3,r:'5 slow breaths each side',feel:'c',where:'The side 
 bird:{n:'Bird dog',s:3,r:'8 each side',feel:'c',where:'Your middle and lower back',set:'Hands and knees on a mat.',go:'Reach one arm and the opposite leg out long. Pause, come back, switch.',ok:'You could balance a cup of water on your back.',mix:'Lifting your leg too high. Hip height is plenty.',swap:'Move only the leg.'},
 rc:{n:'Reverse crunch',s:3,r:'8–12 reps',feel:'c',where:'Your lower stomach',set:'Lie on your back with your knees up over your hips.',go:'Curl your knees toward your chest until your hips lift a little. Lower slowly.',ok:'Your stomach does it, with no swinging.',mix:'Kicking for momentum. Smaller and slower.',swap:'Dead bug.'}});
 add('m','Running',{run:{n:'Easy run',r:'',feel:'',where:'Your legs and lungs, gently',set:'Outside or on a treadmill.',go:'Run at a pace where you could still talk. Walking parts are fine.',ok:'You finish feeling like you could keep going.',mix:'Going too fast. Easy runs are meant to feel easy.',swap:'Run and walk, switching every song.'}});
+add('m','Running',{fin:{n:'Finisher mile',like:'run',r:'',feel:'',where:'Your legs and lungs',set:'Weights are done. Treadmill or outside. Sip some water first.',go:'Run it easy, at a pace where you could still talk. Save your hard effort for the weights.',ok:'You’re sweaty and proud, not wiped out.',mix:'Racing it. Easy miles leave your glutes more energy to grow.',swap:'Legs shaky? Walk it on an incline. Dizzy? Skip it and sit down.'}});
 add('c','Cool-down',{
 hip:{n:'Kneeling hip stretch',r:'5 slow breaths each side',feel:'h',where:'The front of your back hip',set:'Kneel on one knee with the other foot in front of you.',go:'Squeeze your glutes and shift forward a little. Stay there and breathe.',ok:'You feel a gentle pull at the front of your hip.',mix:'Arching your back. Tuck your hips under.',swap:'Standing quad stretch.'},
 ham:{n:'Seated hamstring stretch',r:'5 slow breaths',feel:'l',where:'The backs of your legs',set:'Sit on a mat with your legs out in front.',go:'Reach toward your toes, then stay there and breathe.',ok:'It’s a mild stretch. You don’t need to touch your toes.',mix:'Bouncing or pulling hard.',swap:'Bend your knees as much as you want.'},
@@ -44,16 +45,16 @@ chest:{n:'Doorway chest stretch',r:'5 slow breaths each side',feel:'s',where:'Yo
 child:{n:'Child’s pose',r:'8 slow breaths',feel:'c',where:'Your back, and your brain',set:'Kneel on a mat and sit back on your heels.',go:'Fold forward and reach your arms out long. Rest here.',ok:'Your shoulders melt.',mix:'There’s nothing to get wrong here.',swap:'Hug your knees lying on your back.'}});
 // One week of the plan, in order. After week 8 it loops back to week 3.
 const W={
-A:{n:'Heavy glutes and abs',d:1,w:['ww','swing','bws','br'],m:['ht','rdl','bss','abd','db','sidep'],c:['hip','ham','f4','child']},
+A:{n:'Heavy glutes and abs',d:1,w:['ww','swing','bws','br'],m:['ht','rdl','bss','abd','db','sidep','fin'],c:['hip','ham','f4','child']},
 R1:{n:'Easy run and core',d:2,run:1,w:['ww','swing','mar'],m:['run','bird','sidep','db'],c:['calf','quad','hip','ham']},
-B:{n:'Back, shoulders and waist',d:3,w:['ww','arm','cat'],m:['lat','row','sp','pal','bird','rc'],c:['chest','ham','child']},
-C:{n:'Glute burn and core',d:5,w:['ww','swing','rl','br'],m:['sq','ht2','kb','cr','pl','rc'],c:['quad','calf','f4','child']},
+B:{n:'Back, shoulders and waist',d:3,w:['ww','arm','cat'],m:['lat','row','sp','pal','bird','rc','fin'],c:['chest','ham','child']},
+C:{n:'Glute burn and core',d:5,w:['ww','swing','rl','br'],m:['sq','ht2','kb','cr','pl','rc','fin'],c:['quad','calf','f4','child']},
 R2:{n:'Longer easy run',d:6,run:1,w:['ww','swing','mar','rl'],m:['run'],c:['calf','quad','hip','ham','child']}};
-const ORDER=Object.keys(W),WEEKS=8,LONG=[2.5,3,3,3,3.5,2.5,3,3.5],EASY=[2,2,2,2.5,2.5,2,2.5,2.5];
-const PHASE=w=>w<=2?['Learn it','2 sets of everything. Light weights. You’re just learning the moves.']:w<=5?['Build it','3 sets. When every set hits the top number and feels good, add about 5 lb next time.']:w===6?['Easy week','Back to 2 sets on purpose. Muscle grows when you rest.']:['Strong weeks','3 sets, and 4 on hip thrusts. Use what you’ve built.'];
+const ORDER=Object.keys(W),WEEKS=8,LONG=[2.5,3,3,3,3,2.5,3,3],EASY=[2,2,2,2,2,2,2,2];
+const PHASE=w=>w<=2?['Learn it','2 sets of everything. Light weights. You’re just learning the moves.']:w<=5?['Build it','3 sets. The last couple of reps should feel hard. When every set hits the top number and feels good, add about 5 lb next time.']:w===6?['Easy week','Back to 2 sets and shorter runs on purpose. Muscle grows when you rest.']:['Strong weeks','3 sets, and 4 on hip thrusts. Use what you’ve built.'];
 const setsFor=(id,w)=>M[id].s===1?1:w<=2||w===6?2:id==='ht'&&w>=7?4:3;
 // Miles. The short version of a run day is always 1 mile.
-const repsFor=(id,w,k,size)=>{if(id!=='run')return M[id].r;const m=size==='two'?1:(k==='R2'?LONG:EASY)[w-1];return m===1?'1 mile':m+' miles'};
+const repsFor=(id,w,k,size)=>{if(id==='fin')return w===6?'half a mile':'1 mile';if(id!=='run')return M[id].r;const m=size==='two'?1:(k==='R2'?LONG:EASY)[w-1];return m===1?'1 mile':m+' miles'};
 
 // side poses: h hip, s shoulder, a/a2 ankles, w/w2 wrists, k/e bend direction, t/t2 toe offset
 const st={h:[180,143],s:[180,73],a:[180,244]};
