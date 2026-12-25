@@ -49,10 +49,11 @@ R1:{n:'Easy run and core',d:2,run:1,w:['ww','swing','mar'],m:['run','bird','side
 B:{n:'Back, shoulders and waist',d:3,w:['ww','arm','cat'],m:['lat','row','sp','pal','bird','rc'],c:['chest','ham','child']},
 C:{n:'Glute burn and core',d:5,w:['ww','swing','rl','br'],m:['sq','ht2','kb','cr','pl','rc'],c:['quad','calf','f4','child']},
 R2:{n:'Longer easy run',d:6,run:1,w:['ww','swing','mar','rl'],m:['run'],c:['calf','quad','hip','ham','child']}};
-const ORDER=Object.keys(W),WEEKS=8,LONG=[30,30,35,40,45,30,45,50],EASY=[20,20,25,25,30,20,30,30];
+const ORDER=Object.keys(W),WEEKS=8,LONG=[2.5,3,3,3,3.5,2.5,3,3.5],EASY=[2,2,2,2.5,2.5,2,2.5,2.5];
 const PHASE=w=>w<=2?['Learn it','2 sets of everything. Light weights. You’re just learning the moves.']:w<=5?['Build it','3 sets. When every set hits the top number and feels good, add about 5 lb next time.']:w===6?['Easy week','Back to 2 sets on purpose. Muscle grows when you rest.']:['Strong weeks','3 sets, and 4 on hip thrusts. Use what you’ve built.'];
 const setsFor=(id,w)=>M[id].s===1?1:w<=2||w===6?2:id==='ht'&&w>=7?4:3;
-const repsFor=(id,w,k)=>id!=='run'?M[id].r:(t=>`about ${t} minutes, or ${Math.round(t/3.5)} songs`)((k==='R2'?LONG:EASY)[w-1]);
+// Miles. The short version of a run day is always 1 mile.
+const repsFor=(id,w,k,size)=>{if(id!=='run')return M[id].r;const m=size==='two'?1:(k==='R2'?LONG:EASY)[w-1];return m===1?'1 mile':m+' miles'};
 
 // side poses: h hip, s shoulder, a/a2 ankles, w/w2 wrists, k/e bend direction, t/t2 toe offset
 const st={h:[180,143],s:[180,73],a:[180,244]};
